@@ -65,7 +65,7 @@ void image::Display(){
 
 void image::InitTexture(){
     //initialize the texture
-    Uint32 rmask, gmask, bmask, amask;
+    /*Uint32 rmask, gmask, bmask, amask;
 
     #if SDL_BYTEORDER == SDL_BIG_ENDIAN
       rmask = 0xff000000;
@@ -84,25 +84,30 @@ void image::InitTexture(){
         SDL_DestroyTexture(m_pTexture);
 
     SDL_Surface *tempSurface = SDL_CreateRGBSurface(0, m_xSize, m_ySize, 32, rmask, gmask, bmask, amask);
-    m_pTexture = SDL_CreateTextureFromSurface(m_pRenderer, tempSurface);
-    SDL_FreeSurface(tempSurface);
+    SDL_FreeSurface(tempSurface);*/
+    m_pTexture = SDL_CreateTexture(m_pRenderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_STREAMING,m_xSize, m_ySize);
 }
     //function to convert colors to uint32
-    Uint32 image::ConvertColor(const double red, const double green, const double blue){
+Uint32 image::ConvertColor(const double red, const double green, const double blue){
 
-        unsigned char r = static_cast<unsigned  char>(red);
-        unsigned char g = static_cast<unsigned  char>(green);
-        unsigned char b = static_cast<unsigned  char>(blue);
+    unsigned char r = static_cast<unsigned  char>(red);
+    unsigned char g = static_cast<unsigned  char>(green);
+    unsigned char b = static_cast<unsigned  char>(blue);
 
-        #if SDL_BYTEORDER == SDL_BIG_ENDIAN
-         Uint32 pixelColor = ( r << 24) + (g << 16) + (b << 8) + 255;
-        #else 
-         Uint32 pixelColor = (255 << 24) + (r << 16) +(g << 8) + b;
-        #endif
+    #if SDL_BYTEORDER == SDL_BIG_ENDIAN
+     Uint32 pixelColor = ( b << 24) + (g << 16) + (r << 8) + 255;
+    #else 
+     Uint32 pixelColor = (255 << 24) + (r << 16) +(g << 8) + b;
+    #endif
 
-        return pixelColor;
-    }
+    return pixelColor;
+}
 
+int image::GetXSize(){
+    return m_xSize;
+}
 
-
+int image::GetYSize(){
+    return m_ySize;
+}
 

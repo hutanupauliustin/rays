@@ -18,6 +18,9 @@ public:
 
     void Display();
 
+    int GetXSize();
+    int GetYSize();
+
 private:
 
     //arrays to store image data

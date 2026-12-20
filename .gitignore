@@ -1,4 +1,16 @@
+# object files
 *.o
-.vscode
+
+# executable file
 MERGI
-/web
+
+# Emscripten
+web/index.js
+web/index.wasm
+web/index.data
+a.out.js
+a.out.wasm
+
+# vscode
+.vscode/
+
