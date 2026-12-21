@@ -5,7 +5,7 @@ linkTarget = MERGI
 LIBS = -lSDL2
 
 # Define any flags
-CFLAGS = -std=c++17 -Ofast
+CFLAGS = -std=c++20 -Ofast
 
 # Define the object files that we use 
 

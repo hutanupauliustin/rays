@@ -3,9 +3,11 @@
 
 #include <vector>
 #include <SDL2/SDL.h>
+#include <memory>
 #include "image.hpp"
 #include "camera.hpp"
 #include "objectsphere.hpp"
+#include "pointlight.hpp"
 
 namespace RT{
     
@@ -16,6 +18,8 @@ namespace RT{
         //function to perform the rendering
         bool Render(image &outputImage);
 
+        void Update(double t);
+
     //private functions
     private:
 
@@ -25,9 +29,11 @@ namespace RT{
         //the camera
         RT::Camera m_camera;
 
-        // a unit sphere for testing
+        // the list of objects in the scene
+        std::vector<std::shared_ptr<RT::ObjectBase>>  m_objectList;
 
-        RT::ObjSphere m_testsphere;
+        // the list of lights in the scene
+        std::vector<std::shared_ptr<RT::LightBase>>  m_lightList;
 
     };
 }

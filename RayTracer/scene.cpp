@@ -11,6 +11,15 @@ RT::Scene::Scene(){
     m_camera.SetHorzSize(0.25);
     m_camera.SetAspect(16.0 / 9.0);
     m_camera.UpdateCameraGeometry();
+
+    //construct a test sphere
+    m_objectList.push_back(std::make_shared<RT::ObjSphere> (RT::ObjSphere()));
+
+    //constuct a test point light
+    m_lightList.push_back(std::make_shared<RT::PointLight> (RT::PointLight()));
+    m_lightList.at(0) ->m_location = qbVector<double>{std::vector<double> {5.0,-10.0,-5.0}};
+    m_lightList.at(0) ->m_color = qbVector<double>{std::vector<double> {255.0,255.0,255.0}};
+
      
 }
 
@@ -45,33 +54,59 @@ bool RT::Scene::Render( image &outputImage){
 
             m_camera.GenerateRay(normX, normY, cameraRay); // -- puts the new ray in cameraRay
             
-            //test if we have a valid intersections
-            bool validInter = m_testsphere.TestIntersection(cameraRay, interPoint, localNormal, localColor);
+            //test for intersections with all objects in the scene
 
-            //[test] if we have a valid intersection, change the pixel to red
+            for( auto currentObject : m_objectList){
 
-            if(validInter){
-                // compute the distance to the camera and point of intersection
-                double dist = (interPoint - cameraRay.m_point1).norm();
-                if(dist > maxDist)
-                    maxDist = dist;
+                bool validInter = currentObject->TestIntersection(cameraRay, interPoint, localNormal, localColor);
+                //[test] if we have a valid intersection, change the pixel to red
 
-                if(dist <minDist)
-                    minDist = dist;
+                if(validInter){
+
+                    // compute the intensity of illumination 
+                    double intensity;
+                    qbVector<double> color {3};
+                    bool validIlum = false;
+
+                    for(auto currentLight : m_lightList){
+                        validIlum = currentLight ->ComputeIllumination(interPoint, localNormal, m_objectList, currentObject,color, intensity); // <- intersection point and normal are returned by testIntersection
+                    }
+
+                    // compute the distance to the camera and point of intersection
+                    double dist = (interPoint - cameraRay.m_point1).norm();
+                    if(dist > maxDist)
+                        maxDist = dist;
+
+                    if(dist <minDist)
+                        minDist = dist;
 
 
-                outputImage.SetPixel(x,y,255.0 - ((dist -9.0) / 0.94605) * 255,0.0,0.0);
-            } else {
-                outputImage.SetPixel(x,y,0.0,0.0,0.0);
+                    if(validIlum){
+                        outputImage.SetPixel(x,y, 255.0 *intensity, 20.0 * intensity, 147.0 * intensity);
+                    } else {
+                        outputImage.SetPixel(x,y, 0.0,0.0,0.0);
+                    }
+                } else {
+                    outputImage.SetPixel(x,y,0.0,0.0,0.0);
+                }
             }
-
         }
     }
 
     std::cout<<"MINIMUM DISTANCE:" <<minDist <<std::endl;
     std::cout<<"MAXIMUM DISTANCE:" <<maxDist <<std::endl;
 
-    
-
     return true;
+}
+
+void RT::Scene::Update(double t){
+    const double radius = 10.0;
+    const double speed  = 1.0;      // radiani pe secundă
+    const double angle  = t * speed;
+
+    m_lightList.at(0)->m_location = qbVector<double>{std::vector<double>{
+        radius * std::cos(angle),   // x
+        radius * std::sin(angle),   // y
+        -5.0                        // z fix, înălțimea orbitei
+    }};
 }
