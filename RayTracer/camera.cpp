@@ -64,13 +64,16 @@ void RT::Camera::UpdateCameraGeometry(){
 
 }
 
-RT::Ray RT::Camera::GenerateRay(float proScreenX, float proScreenY){
+bool RT::Camera::GenerateRay(float proScreenX, float proScreenY, RT::Ray &CameraRay){
 
     //compute the location of the screen point in world coordonates
     qbVector<double> screenWorldPart1 = m_projectionScreenCentre + (m_projectionScreenU * proScreenX);
     qbVector<double> screenWorldCoordonate = screenWorldPart1 + (m_projectionScreenV * proScreenY);
 
     // use this point along with the camera position to compute the ray
-    return RT::Ray(m_cameraPosition, screenWorldCoordonate);
+    CameraRay.m_point1 = m_cameraPosition;
+    CameraRay.m_point2 = screenWorldCoordonate;
+    CameraRay.m_lab    = screenWorldCoordonate - m_cameraPosition;
+    return true;
 }
 

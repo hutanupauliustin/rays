@@ -1,0 +1,28 @@
+#include "objectbase.hpp"
+#include <math.h>
+
+#define EPSILON 1e-21f;
+
+//default constructor
+
+RT::ObjectBase::ObjectBase(){
+
+}
+
+//destructor
+
+RT::ObjectBase::~ObjectBase(){
+
+}
+
+//function to test for intersections
+
+bool RT::ObjectBase::TestIntersection(const Ray &castRay, qbVector<double> &intPoint, qbVector<double> &localNormal, qbVector<double> &localColor){
+    return false;
+}
+
+//function to test wether two floating point numbers are close to being equal
+
+bool RT::ObjectBase::CloseEnough(const double f1, const double f2){
+    return fabs(f1-f2) < EPSILON;
+}

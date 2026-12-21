@@ -22,33 +22,20 @@ bool App::OnInit(){
         //initialize the image instance
         m_image.Initialize(1280, 720, pRenderer);
 
-        //test the camera class
-        RT::Camera testCamera;
-        testCamera.SetPosition(qbVector<double>{std::vector<double>{0.0,0.0,0.0,}});
-        testCamera.SetLookAt(qbVector<double>{std::vector<double>{0.0,2.0,0.0,}});
-        testCamera.SetUp(qbVector<double>{std::vector<double>{0.0,0.0,1.0,}});
-        testCamera.SetLength(1.0);
-        testCamera.SetHorzSize(1.0);
-        testCamera.SetAspect(1.0);
-        testCamera.UpdateCameraGeometry();
+        //set the background color to white
 
-        // get the screen centre and U,V vectors and display
+        SDL_SetRenderDrawColor( pRenderer, 255, 255, 255, 255);
+        SDL_RenderClear(pRenderer);
 
-        auto screenCentre = testCamera.GetScreenCentre();
-        auto screenU      = testCamera.GetU();
-        auto screenV      = testCamera.GetV();
+        //render the scene
+        m_scene.Render(m_image);
 
-        // and display to the terminal
+        //display the image
+        m_image.Display();
 
-        std::cout<< "Camera screen centre:" <<std::endl;
-        PrintVector(screenCentre);
-        
-        std::cout<< "Camera U centre:" <<std::endl;
-        PrintVector(screenU);
-        
-        std::cout<< "Camera V centre:" <<std::endl;
-        PrintVector(screenV);
-
+        // show the result
+        SDL_RenderPresent(pRenderer);
+    
     }
     else
         return false;
@@ -67,6 +54,7 @@ int App::OnExecute(){
         
         OnLoop();
         OnRender();
+        
     }
     return 0;
 }
@@ -81,7 +69,7 @@ void App::OnLoop(){
 }
 
 void App::OnRender(){
-    //background colour white
+   /* //background colour white
     SDL_SetRenderDrawColor(pRenderer, 255,255,255,255);
     SDL_RenderClear(pRenderer);
 
@@ -92,7 +80,7 @@ void App::OnRender(){
     m_image.Display();
 
     //show the result
-    SDL_RenderPresent(pRenderer);
+    SDL_RenderPresent(pRenderer); */
 }
 
 void App::OnExit(){
