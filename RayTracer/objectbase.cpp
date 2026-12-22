@@ -23,6 +23,6 @@ bool RT::ObjectBase::TestIntersection(const Ray &castRay, qbVector<double> &intP
 
 //function to test wether two floating point numbers are close to being equal
 
-bool RT::ObjectBase::CloseEnough(const double f1, const double f2){
+bool RT::ObjectBase::CloseEnough(const double f1, const double f2) const{
     return fabs(f1-f2) < EPSILON;
 }

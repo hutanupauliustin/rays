@@ -17,7 +17,7 @@ namespace RT{
         virtual bool TestIntersection(const Ray &castRay, qbVector<double> &intPoint, qbVector<double> &localNormal, qbVector<double> &localColor);
 
         // function to test wheter two floating-point numbers are close to being equal
-        bool CloseEnough(const double f1, const double f2);
+        bool CloseEnough(const double f1, const double f2) const;
 
         // public member variables
     public: 
