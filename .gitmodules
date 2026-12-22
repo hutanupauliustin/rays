@@ -1,0 +1,3 @@
+[submodule "RayTracer/qbLinAlg"]
+	path = RayTracer/qbLinAlg
+	url = https://github.com/hutanupauliustin/qbLinAlg.git
