@@ -24,7 +24,7 @@ namespace RT{
     private:
 
     //private members
-    private:
+    private: 
 
         //the camera
         RT::Camera m_camera;

@@ -15,7 +15,7 @@ RT::GTform::~GTform(){
 RT::GTform::GTform( const qbMatrix2<double> &fwd, const qbMatrix2<double> &bck){
 
     //verify that the inputs are 4x4
-    if(( fwd.GetNumRows() != 4  ) || (fwd.GetNumCols() != 4) || (bck.GetNumCols() != 4) || (bck.GetNumCols() != 4))
+    if(( fwd.GetNumRows() != 4  ) || (fwd.GetNumCols() != 4) || (bck.GetNumRows() != 4) || (bck.GetNumCols() != 4))
         throw std::invalid_argument("cannot construct GTform, inputs are not all 4x4");
 
     m_fwdtfm = fwd;
@@ -47,7 +47,7 @@ void RT::GTform::setTrasnsform(const qbVector<double> &translation,
     //populate these with the correct values
     //translation matrix
     translationMatrix.SetElement(0,3, translation.GetElement(0));
-    translationMatrix.SetElement(1,3, translation.GetElement(2));
+    translationMatrix.SetElement(1,3, translation.GetElement(1));
     translationMatrix.SetElement(2,3, translation.GetElement(2));
 
     //rotation matrices
@@ -140,11 +140,11 @@ namespace RT{
 
 namespace RT{
 
-    RT::GTform RT::GTform::operator= (const RT::GTform &right){
+    RT::GTform& RT::GTform::operator=(const RT::GTform &right){
         if(this != &right){
 
-            m_fwdtfm = right.m_bcktfm;
-            m_bcktfm = right.m_fwdtfm;
+            m_fwdtfm = right.m_fwdtfm;
+            m_bcktfm = right.m_bcktfm;
         }
     
         return *this;

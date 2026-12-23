@@ -43,6 +43,7 @@ void image::Display(){
 
     //clear the pixel buffer
     memset(tempPixels, 0, m_xSize * m_ySize *sizeof(Uint32));
+
     for(int x = 0; x < m_xSize; ++x)
         for(int y = 0; y < m_ySize ;++y){
             tempPixels[ (y*m_xSize) + x ] = ConvertColor(m_rChannel.at(x).at(y) ,m_gChannel.at(x).at(y),m_bChannel.at(x).at(y));
@@ -64,28 +65,10 @@ void image::Display(){
 }
 
 void image::InitTexture(){
-    //initialize the texture
-    /*Uint32 rmask, gmask, bmask, amask;
-
-    #if SDL_BYTEORDER == SDL_BIG_ENDIAN
-      rmask = 0xff000000;
-      gmask = 0x00ff0000;
-      bmask = 0x0000ff00;
-      amask = 0x000000ff;
-    #else 
-      rmask = 0x000000ff;
-      gmask = 0x0000ff00;
-      bmask = 0x00ff0000;
-      amask = 0xff000000;
-    #endif
-
-    //delete any previeouslyy created texture
-    if( m_pTexture != NULL )
+    if (m_pTexture != NULL)
         SDL_DestroyTexture(m_pTexture);
 
-    SDL_Surface *tempSurface = SDL_CreateRGBSurface(0, m_xSize, m_ySize, 32, rmask, gmask, bmask, amask);
-    SDL_FreeSurface(tempSurface);*/
-    m_pTexture = SDL_CreateTexture(m_pRenderer,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_STREAMING,m_xSize, m_ySize);
+    m_pTexture = SDL_CreateTexture(m_pRenderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, m_xSize, m_ySize);
 }
     //function to convert colors to uint32
 Uint32 image::ConvertColor(const double red, const double green, const double blue){
@@ -94,10 +77,10 @@ Uint32 image::ConvertColor(const double red, const double green, const double bl
     unsigned char g = static_cast<unsigned  char>(green);
     unsigned char b = static_cast<unsigned  char>(blue);
 
-    Uint32 pixelColor = (255 << 24) + (r << 16) +(g << 8) + b;
+    Uint32 pixelColor = (255u << 24) | (r << 16) | (g << 8) | b;
+	
+	return pixelColor;
 
-
-    return pixelColor;
 }
 
 int image::GetXSize(){

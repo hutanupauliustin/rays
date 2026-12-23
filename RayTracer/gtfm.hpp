@@ -17,6 +17,8 @@ namespace RT{
         //constructor & desctructor
         GTform();
         ~GTform();
+        GTform(const RT::GTform&) = default;
+        GTform& operator=(const GTform&);
 
         //construct from a pair of matrices
         GTform(const qbMatrix2<double> &fwd, const qbMatrix2<double> &bck);
@@ -37,7 +39,7 @@ namespace RT{
         // Overloading operatos
         friend GTform operator* (const RT::GTform &left, const RT::GTform &right);
 
-        GTform operator=(const GTform &right);
+        //GTform operator=(const GTform &right); <-- returns a refference instead 
         
         void printMatrix(bool dirFlag);
         static void printVector( const qbVector<double> &vector);

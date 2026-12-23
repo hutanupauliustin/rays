@@ -2,6 +2,7 @@
 #define OBJECTSPHERE_HPP
 
 #include "objectbase.hpp"
+#include "gtfm.hpp"
 
 namespace RT{
 
@@ -13,7 +14,6 @@ namespace RT{
         virtual ~ObjSphere() override;
 
         //override the methods
-
         virtual bool TestIntersection(const Ray &castRay, qbVector<double> &intPoint, qbVector<double> &localNormal, qbVector<double> &localColor) override;
     private:
 

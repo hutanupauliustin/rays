@@ -26,3 +26,9 @@ bool RT::ObjectBase::TestIntersection(const Ray &castRay, qbVector<double> &intP
 bool RT::ObjectBase::CloseEnough(const double f1, const double f2) const{
     return fabs(f1-f2) < EPSILON;
 }
+
+//set the transformation of the object
+
+void RT::ObjectBase::SetTransform( const RT::GTform &transformation){
+    m_tranformation = transformation;
+}
