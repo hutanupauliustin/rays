@@ -8,6 +8,7 @@
 #include "camera.hpp"
 #include "objectsphere.hpp"
 #include "pointlight.hpp"
+#include "objplane.hpp"
 
 namespace RT{
     

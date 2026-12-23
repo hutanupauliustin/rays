@@ -4,8 +4,7 @@
 RT::Scene::Scene(){
 
     //configure the camera
-
-    m_camera.SetPosition( qbVector<double>{std::vector<double> {0.0, -20.0, 0.0}});
+    m_camera.SetPosition( qbVector<double>{std::vector<double> {0.0, -10.0, -1.0}});
     m_camera.SetLookAt  ( qbVector<double>{std::vector<double> {0.0, 0.0, 0.0}});
     m_camera.SetUp      ( qbVector<double>{std::vector<double> {0.0, 0.0, 1.0}});
     m_camera.SetHorzSize(0.25);
@@ -13,32 +12,37 @@ RT::Scene::Scene(){
     m_camera.UpdateCameraGeometry();
 
     //construct a test sphere
-    m_objectList.push_back(std::make_shared<RT::ObjSphere> (RT::ObjSphere()));
-    m_objectList.push_back(std::make_shared<RT::ObjSphere> (RT::ObjSphere()));
-    m_objectList.push_back(std::make_shared<RT::ObjSphere> (RT::ObjSphere()));
+    //m_objectList.push_back(std::make_shared<RT::ObjSphere> (RT::ObjSphere()));
+    //m_objectList.push_back(std::make_shared<RT::ObjSphere> (RT::ObjSphere()));
+    //m_objectList.push_back(std::make_shared<RT::ObjSphere> (RT::ObjSphere()));
+
+    //construct a test plane
+    m_objectList.push_back(std::make_shared<RT::ObjPlane>(RT::ObjPlane()));
+    m_objectList.at(0) -> m_baseColor = qbVector<double>{std::vector<double>{128.0,128.0,128.0}};
+
 
     //modify the spheres
     RT::GTform testMatrix1, testMatrix2, testMatrix3;
 
     testMatrix1.setTrasnsform(qbVector<double>{std::vector<double>{-1.5,0.0,0.0}},
                                 qbVector<double>{std::vector<double>{ 0.0,0.0,0.0}},
-                                qbVector<double>{std::vector<double>{ 3.5,2.5,0.55}});
+                                qbVector<double>{std::vector<double>{ 0.5,0.5,0.75}});
 
     testMatrix2.setTrasnsform(qbVector<double>{std::vector<double>{0.0,0.0,0.0}},
                                 qbVector<double>{std::vector<double>{0.0,0.0,0.0}},
-                                qbVector<double>{std::vector<double>{0.75,2.5,0.5}});
+                                qbVector<double>{std::vector<double>{0.75,0.5,0.5}});
 
     testMatrix3.setTrasnsform(qbVector<double>{std::vector<double>{1.5,0.0,0.0}},
                                 qbVector<double>{std::vector<double>{0.0,0.0,0.0}},
-                                qbVector<double>{std::vector<double>{2.75,0.75,0.75}});
+                                qbVector<double>{std::vector<double>{0.75,0.75,0.75}});
 
-    m_objectList.at(0) -> m_baseColor = qbVector<double>{std::vector<double>{ 0.0,128.0,200.0}};
-    m_objectList.at(1) -> m_baseColor = qbVector<double>{std::vector<double>{255.0,128.0,0.0}};
-    m_objectList.at(2) -> m_baseColor = qbVector<double>{std::vector<double>{255.0,200.0,0.0}};
+    //m_objectList.at(0) -> m_baseColor = qbVector<double>{std::vector<double>{ 0.0,128.0,200.0}};
+    //m_objectList.at(1) -> m_baseColor = qbVector<double>{std::vector<double>{255.0,128.0,0.0}};
+    //m_objectList.at(2) -> m_baseColor = qbVector<double>{std::vector<double>{255.0,200.0,0.0}};
 
-    m_objectList.at(0) -> SetTransform(testMatrix1);
-    m_objectList.at(1) -> SetTransform(testMatrix2);
-    m_objectList.at(2) -> SetTransform(testMatrix3);
+    //m_objectList.at(0) -> SetTransform(testMatrix1);
+    //m_objectList.at(1) -> SetTransform(testMatrix2);
+    //m_objectList.at(2) -> SetTransform(testMatrix3);
 
     //constuct a test point light
     m_lightList.push_back(std::make_shared<RT::PointLight> (RT::PointLight()));
