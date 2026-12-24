@@ -14,10 +14,8 @@ image::~image(){
 
 void image::Initialize(const int xSize, const int ySize, SDL_Renderer *pRenderer){
     
-    //resize the image arryas
-    m_rChannel.resize(xSize, std::vector<double>(ySize, 0.0));
-    m_gChannel.resize(xSize, std::vector<double>(ySize, 0.0));
-    m_bChannel.resize(xSize, std::vector<double>(ySize, 0.0));
+    //resize the image array
+    m_colorChannel.resize(xSize * ySize);
 
     // store the dimensions
     m_xSize = xSize;
@@ -30,11 +28,13 @@ void image::Initialize(const int xSize, const int ySize, SDL_Renderer *pRenderer
     InitTexture();
 }
 
-void image::SetPixel(const int x, const int y, const double red, const double green, const double blue){
 
-    m_rChannel.at(x).at(y) = red;
-    m_gChannel.at(x).at(y) = green;
-    m_bChannel.at(x).at(y) = blue;
+RT::Color& image::ColorAt(int x, int y){
+   return this->m_colorChannel.at(y * m_xSize + x);
+}
+
+const RT::Color& image::ColorAt(int x, int y) const{
+   return this->m_colorChannel.at(y * m_xSize + x);
 }
 
 void image::Display(){
@@ -46,7 +46,7 @@ void image::Display(){
 
     for(int x = 0; x < m_xSize; ++x)
         for(int y = 0; y < m_ySize ;++y){
-            tempPixels[ (y*m_xSize) + x ] = ConvertColor(m_rChannel.at(x).at(y) ,m_gChannel.at(x).at(y),m_bChannel.at(x).at(y));
+            tempPixels[ (y*m_xSize) + x ] = ConvertColor(this->ColorAt(x,y));
         }
     SDL_UpdateTexture(m_pTexture, NULL, tempPixels, m_xSize * sizeof(Uint32));
 
@@ -71,11 +71,11 @@ void image::InitTexture(){
     m_pTexture = SDL_CreateTexture(m_pRenderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, m_xSize, m_ySize);
 }
     //function to convert colors to uint32
-Uint32 image::ConvertColor(const double red, const double green, const double blue){
+Uint32 image::ConvertColor(RT::Color color){
 
-    unsigned char r = static_cast<unsigned  char>(red);
-    unsigned char g = static_cast<unsigned  char>(green);
-    unsigned char b = static_cast<unsigned  char>(blue);
+    unsigned char r = static_cast<unsigned  char>(color.r);
+    unsigned char g = static_cast<unsigned  char>(color.g);
+    unsigned char b = static_cast<unsigned  char>(color.b);
 
     Uint32 pixelColor = (255u << 24) | (r << 16) | (g << 8) | b;
 	

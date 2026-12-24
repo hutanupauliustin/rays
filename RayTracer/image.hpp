@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <SDL2/SDL.h>
+#include "color.hpp"
 
 class image{
 
@@ -13,20 +14,18 @@ public:
 
     void Initialize(const int xSize, const int ySize, SDL_Renderer *pRenderer);
 
-    // double colors are probably not needed, maybe work on a color class
-    void SetPixel(const int x, const int y, const double red, const double green, const double blue);
-
     void Display();
 
     int GetXSize();
     int GetYSize();
 
+    RT::Color& ColorAt(int x, int y);
+    const RT::Color& ColorAt(int x, int y) const;
+
 private:
 
     //arrays to store image data
-    std::vector<std::vector<double>> m_rChannel;
-    std::vector<std::vector<double>> m_gChannel;
-    std::vector<std::vector<double>> m_bChannel;
+    std::vector<RT::Color> m_colorChannel;
 
     // dimensions of the image
     int m_xSize, m_ySize;
@@ -35,7 +34,7 @@ private:
     SDL_Texture *m_pTexture;
 
 private:
-    Uint32 ConvertColor( const double red, const double green, const double blue);
+    Uint32 ConvertColor(RT::Color);
     
     void InitTexture();
 
