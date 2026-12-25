@@ -17,7 +17,7 @@ RT::ObjectBase::~ObjectBase(){
 
 //function to test for intersections
 
-bool RT::ObjectBase::TestIntersection(const Ray &castRay, qbVector<double> &intPoint, qbVector<double> &localNormal, qbVector<double> &localColor){
+bool RT::ObjectBase::TestIntersection(const Ray &castRay, qbVector<double> &intPoint, qbVector<double> &localNormal, RT::Color &localColor){
     return false;
 }
 
@@ -31,4 +31,9 @@ bool RT::ObjectBase::CloseEnough(const double f1, const double f2) const{
 
 void RT::ObjectBase::SetTransform( const RT::GTform &transformation){
     m_tranformation = transformation;
+}
+
+void RT::ObjectBase::SetColor( const RT::Color &color){
+    m_baseColor = color;
+    
 }

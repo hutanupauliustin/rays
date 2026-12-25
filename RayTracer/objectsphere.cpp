@@ -14,7 +14,7 @@ RT::ObjSphere::~ObjSphere(){
 
 //function to test for intersections
 
-bool RT::ObjSphere::TestIntersection(const Ray &castRay, qbVector<double> &interPoint, qbVector<double> &localNormal, qbVector<double> &localColor){
+bool RT::ObjSphere::TestIntersection(const Ray &castRay, qbVector<double> &interPoint, qbVector<double> &localNormal, RT::Color &localColor){
 
     //map the castRay to the local coordonate system
     RT::Ray bckRay = m_tranformation.Apply(castRay, RT::BCKTFORM);

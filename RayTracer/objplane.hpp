@@ -16,7 +16,7 @@ namespace RT{
         virtual ~ObjPlane() override;
 
         // override the function to test for intersections
-        virtual bool TestIntersection( const RT::Ray &castRay, qbVector<double> &interPoint, qbVector<double> &localNormal, qbVector<double> &localColor) override;
+        virtual bool TestIntersection( const RT::Ray &castRay, qbVector<double> &interPoint, qbVector<double> &localNormal, RT::Color &localColor) override;
 
     private:
     };

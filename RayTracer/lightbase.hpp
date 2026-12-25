@@ -5,6 +5,7 @@
 #include "./qbLinAlg/qbVector.h"
 #include "ray.hpp"
 #include "objectbase.hpp"
+#include "color.hpp"
 
 namespace RT{
     class LightBase{
@@ -17,10 +18,10 @@ namespace RT{
         virtual bool ComputeIllumination( const qbVector<double> &interPoint, const qbVector<double> &localNormal,
                                           const std::vector<std::shared_ptr<RT::ObjectBase>> &objectList,
                                           const std::shared_ptr<RT::ObjectBase> &currentObject,
-                                          qbVector<double> &color, double &intensity); // these are the outputs
+                                          RT::Color &color, double &intensity); // these are the outputs
         
     public:
-        qbVector<double> m_color     {3};
+        RT::Color        m_color;
         qbVector<double> m_location  {3};
         double           m_intensity;
     

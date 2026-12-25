@@ -11,7 +11,7 @@ RT::ObjPlane::~ObjPlane(){
 
 // function to test for itnersectinos
 
-bool RT::ObjPlane::TestIntersection( const RT::Ray &castRay, qbVector<double> &interPoint, qbVector<double> &localNormal, qbVector<double> &localColor){
+bool RT::ObjPlane::TestIntersection( const RT::Ray &castRay, qbVector<double> &interPoint, qbVector<double> &localNormal, RT::Color &localColor){
 
     //copy the ray and map it to local coords
     RT::Ray bckRay = m_tranformation.Apply(castRay, RT::BCKTFORM);

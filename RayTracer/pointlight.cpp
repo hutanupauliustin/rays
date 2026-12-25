@@ -6,7 +6,7 @@ constexpr double halfPi = std::numbers::pi / 2.0 ;
 //constructor
 RT::PointLight::PointLight(){
 
-    m_color = qbVector<double> { std::vector<double> {1.0, 1.0, 1.0}};
+    m_color = RT::Color::fromBytes(255,255,255);
     m_intensity = 1.0;
 }
 
@@ -18,7 +18,7 @@ RT::PointLight::~PointLight(){
 bool RT::PointLight::ComputeIllumination( const qbVector<double> &interPoint, const qbVector<double> &localNormal,
                                           const std::vector<std::shared_ptr<RT::ObjectBase>> &objectList,
                                           const std::shared_ptr<RT::ObjectBase> &currentObject,
-                                          qbVector<double> &color, double &intensity) // these are the outputs
+                                          RT::Color &color, double &intensity) // these are the outputs
 {
 
     //construct a vector pointing from the intersection point to the light

@@ -1,4 +1,5 @@
 #include "image.hpp"
+#include "algorithm"
 
 image::image(){
     m_xSize = 0;
@@ -71,11 +72,11 @@ void image::InitTexture(){
     m_pTexture = SDL_CreateTexture(m_pRenderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, m_xSize, m_ySize);
 }
     //function to convert colors to uint32
-Uint32 image::ConvertColor(RT::Color color){
+Uint32 image::ConvertColor(const RT::Color& color){
 
-    unsigned char r = static_cast<unsigned  char>(color.r);
-    unsigned char g = static_cast<unsigned  char>(color.g);
-    unsigned char b = static_cast<unsigned  char>(color.b);
+    unsigned char r = static_cast<Uint32>(std::clamp(color.r, 0.0, 1.0) * 255.0 + 0.5);
+    unsigned char g = static_cast<Uint32>(std::clamp(color.g, 0.0, 1.0) * 255.0 + 0.5);
+    unsigned char b = static_cast<Uint32>(std::clamp(color.b, 0.0, 1.0) * 255.0 + 0.5);
 
     Uint32 pixelColor = (255u << 24) | (r << 16) | (g << 8) | b;
 	

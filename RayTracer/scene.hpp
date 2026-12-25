@@ -9,6 +9,7 @@
 #include "objectsphere.hpp"
 #include "pointlight.hpp"
 #include "objplane.hpp"
+#include "color.hpp"
 
 namespace RT{
     

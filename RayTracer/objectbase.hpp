@@ -4,6 +4,7 @@
 #include "./qbLinAlg/qbVector.h"
 #include "ray.hpp"
 #include "gtfm.hpp"
+#include "color.hpp"
 
 namespace RT{
 
@@ -15,18 +16,19 @@ namespace RT{
         virtual ~ObjectBase();
 
         // function to test for intersections
-        virtual bool TestIntersection(const Ray &castRay, qbVector<double> &intPoint, qbVector<double> &localNormal, qbVector<double> &localColor);
+        virtual bool TestIntersection(const Ray &castRay, qbVector<double> &intPoint, qbVector<double> &localNormal, RT::Color &localColor);
 
         //function to set the transform matrix
         void SetTransform( const RT::GTform &transformMatrix);
+        void SetColor( const RT::Color &color);
 
         // function to test wheter two floating-point numbers are close to being equal
         bool CloseEnough(const double f1, const double f2) const;
 
         // public member variables
-    public: 
+    protected: 
         //the color of the object
-        qbVector<double> m_baseColor {3};
+        RT::Color m_baseColor;
 
         //the geometric transform applied to the object
         RT::GTform m_tranformation;

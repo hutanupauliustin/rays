@@ -13,7 +13,7 @@ RT::Scene::Scene(){
 
     //construct a test plane
     m_objectList.push_back(std::make_shared<RT::ObjPlane>(RT::ObjPlane()));
-    m_objectList.at(0) -> m_baseColor = qbVector<double>{std::vector<double>{128.0,128.0,128.0}};
+    m_objectList.at(0) -> SetColor(RT::Color::fromBytes(128,128,128));
 
     //define a transform for the plane
 
@@ -45,9 +45,9 @@ RT::Scene::Scene(){
                                 qbVector<double>{std::vector<double>{0.0,0.0,0.0}},
                                 qbVector<double>{std::vector<double>{0.75,0.75,0.75}});
 
-    m_objectList.at(1) -> m_baseColor = qbVector<double>{std::vector<double>{ 0.0,128.0,200.0}};
-    m_objectList.at(2) -> m_baseColor = qbVector<double>{std::vector<double>{255.0,128.0,0.0}};
-    m_objectList.at(3) -> m_baseColor = qbVector<double>{std::vector<double>{255.0,200.0,0.0}};
+    m_objectList.at(1) -> SetColor(RT::Color::fromBytes(  0,128,200));
+    m_objectList.at(2) -> SetColor(RT::Color::fromBytes(255,128,  0));
+    m_objectList.at(3) -> SetColor(RT::Color::fromBytes(255,200,  0));
 
     m_objectList.at(1) -> SetTransform(testMatrix1);
     m_objectList.at(2) -> SetTransform(testMatrix2);
@@ -55,8 +55,8 @@ RT::Scene::Scene(){
 
     //constuct a test point light
     m_lightList.push_back(std::make_shared<RT::PointLight> (RT::PointLight()));
-    m_lightList.at(0) -> m_location = qbVector<double>{std::vector<double> {-5.0,-10.0,-5.0}};
-    m_lightList.at(0) -> m_color = qbVector<double>{std::vector<double> {255.0,255.0,255.0}};
+    m_lightList.at(0) -> m_location = qbVector<double>{std::vector<double> {-15.0,-10.0,-9.0}};
+    m_lightList.at(0) -> m_color = RT::Color::fromBytes(255,255,255);
 
      
 }
@@ -73,9 +73,9 @@ bool RT::Scene::Render( image &outputImage){
     RT::Ray cameraRay;
     qbVector<double> interPoint {3};
     qbVector<double> localNormal{3};
-    qbVector<double> localColor {3};
+    RT::Color localColor;
 
-    //precalculate multiplication factors, used for scaling the integers 0 - 1280 to the UV real space [-1,1]
+    //precalculate multiplication factors, used for scaling the integers 0 - 1280 to the UV continuous space [-1,1]
     double xFact = 1.0 / (static_cast<double> (xSize)/ 2.0);
     double yFact = 1.0 / (static_cast<double> (ySize)/ 2.0);
 
@@ -87,14 +87,14 @@ bool RT::Scene::Render( image &outputImage){
 
             //generate the ray for this pixel
 
-            m_camera.GenerateRay(normX, normY, cameraRay); // -- puts the new ray in cameraRay
+            m_camera.GenerateRay(normX, normY, cameraRay); // -- returns the new ray in cameraRay via refference
             
-            //test for intersections with all objects in the scene\
+            //test for intersections with all objects in the scene
             //define all the needed variables
             std::shared_ptr<RT::ObjectBase> closestObject;
             qbVector<double> closestIntersectionPoint {3};
             qbVector<double> closestLocalNormal       {3};
-            qbVector<double> closestLocalColor        {3};
+            RT::Color closestLocalColor;
             double minDist = 1e6;
             bool intersectionFound = false;
 
@@ -125,10 +125,8 @@ bool RT::Scene::Render( image &outputImage){
 
                     //compute the intensity of illumination
                     double intensity;
-                    qbVector<double> color {3};
-                    double red   = 0.0;
-                    double green = 0.0;
-                    double blue  = 0.0;
+                    RT::Color color;
+                    RT::Color temp;
 
                     bool validIlum = false;
                     bool illumFound = false;
@@ -142,17 +140,15 @@ bool RT::Scene::Render( image &outputImage){
                         if(validIlum){
                             //by superposition, the effect of every light illuminates the object by summation
                             illumFound = true;
-                            red   += color.GetElement(0) * intensity;
-                            green += color.GetElement(1) * intensity;
-                            blue  += color.GetElement(2) * intensity;
+                            temp += color * intensity;
                         }
 
                         if(illumFound){
-                            red   *= closestLocalColor.GetElement(0);
-                            green *= closestLocalColor.GetElement(1);
-                            blue  *= closestLocalColor.GetElement(2);
+                            temp.r *= closestLocalColor.r;
+                            temp.g *= closestLocalColor.g;
+                            temp.b *= closestLocalColor.b;
 
-                            outputImage.ColorAt(x,y) = RT::Color(red,green,blue);
+                            outputImage.ColorAt(x,y) = temp;
                         }
                     }
 

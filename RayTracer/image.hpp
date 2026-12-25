@@ -34,7 +34,7 @@ private:
     SDL_Texture *m_pTexture;
 
 private:
-    Uint32 ConvertColor(RT::Color);
+    Uint32 ConvertColor(const RT::Color&);
     
     void InitTexture();
 
