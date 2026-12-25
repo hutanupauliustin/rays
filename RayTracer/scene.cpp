@@ -45,9 +45,9 @@ RT::Scene::Scene(){
                                 qbVector<double>{std::vector<double>{0.0,0.0,0.0}},
                                 qbVector<double>{std::vector<double>{0.75,0.75,0.75}});
 
-    m_objectList.at(1) -> SetColor(RT::Color::fromBytes(  0,128,200));
-    m_objectList.at(2) -> SetColor(RT::Color::fromBytes(255,128,  0));
-    m_objectList.at(3) -> SetColor(RT::Color::fromBytes(255,200,  0));
+    m_objectList.at(1) -> SetColor(RT::Color::fromBytes(255,255,255));
+    m_objectList.at(2) -> SetColor(RT::Color::fromBytes(255,255,255));
+    m_objectList.at(3) -> SetColor(RT::Color::fromBytes(255,255,255));
 
     m_objectList.at(1) -> SetTransform(testMatrix1);
     m_objectList.at(2) -> SetTransform(testMatrix2);
@@ -55,8 +55,14 @@ RT::Scene::Scene(){
 
     //constuct a test point light
     m_lightList.push_back(std::make_shared<RT::PointLight> (RT::PointLight()));
-    m_lightList.at(0) -> m_location = qbVector<double>{std::vector<double> {-15.0,-10.0,-9.0}};
-    m_lightList.at(0) -> m_color = RT::Color::fromBytes(255,255,255);
+    m_lightList.at(0) -> m_location = qbVector<double>{std::vector<double> {5.0,-10.0,-5.0}};
+    m_lightList.at(0) -> m_color = RT::ColorNames::Pink;
+    m_lightList.at(0) -> m_intensity = 4.0;
+
+    m_lightList.push_back(std::make_shared<RT::PointLight> ( RT::PointLight()));
+    m_lightList.at(1) -> m_location = qbVector<double>{std::vector<double> {-5.0,-10.0,-5.0}};
+    m_lightList.at(1) -> m_color = RT::ColorNames::Gold;
+    m_lightList.at(1) -> m_intensity = 4.0;
 
      
 }

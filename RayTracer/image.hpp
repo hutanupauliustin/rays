@@ -22,6 +22,9 @@ public:
     RT::Color& ColorAt(int x, int y);
     const RT::Color& ColorAt(int x, int y) const;
 
+    void ComputeMaxColorValues();
+    
+
 private:
 
     //arrays to store image data
@@ -32,6 +35,7 @@ private:
 
     SDL_Renderer *m_pRenderer;
     SDL_Texture *m_pTexture;
+    double maxRed = 1.0, maxGreen = 1.0, maxBlue = 1.0, maxOverall = 1.0;
 
 private:
     Uint32 ConvertColor(const RT::Color&);

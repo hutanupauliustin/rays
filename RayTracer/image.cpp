@@ -1,5 +1,5 @@
 #include "image.hpp"
-#include "algorithm"
+#include <algorithm>
 
 image::image(){
     m_xSize = 0;
@@ -39,6 +39,10 @@ const RT::Color& image::ColorAt(int x, int y) const{
 }
 
 void image::Display(){
+
+    //first compute the maximul values in order to scale the color range to contrast brightness
+    ComputeMaxColorValues();
+
     //allocate memory for a pixel buffer
     Uint32 *tempPixels = new Uint32[m_xSize * m_ySize];
 
@@ -74,13 +78,29 @@ void image::InitTexture(){
     //function to convert colors to uint32
 Uint32 image::ConvertColor(const RT::Color& color){
 
-    unsigned char r = static_cast<Uint32>(std::clamp(color.r, 0.0, 1.0) * 255.0 + 0.5);
-    unsigned char g = static_cast<Uint32>(std::clamp(color.g, 0.0, 1.0) * 255.0 + 0.5);
-    unsigned char b = static_cast<Uint32>(std::clamp(color.b, 0.0, 1.0) * 255.0 + 0.5);
+    const double scale = (maxOverall > 0.0) ? (1.0 / maxOverall) :  1.0;
+
+    unsigned char r = static_cast<Uint32>(std::clamp(color.r * scale, 0.0, 1.0) * 255.0 + 0.5);
+    unsigned char g = static_cast<Uint32>(std::clamp(color.g * scale, 0.0, 1.0) * 255.0 + 0.5);
+    unsigned char b = static_cast<Uint32>(std::clamp(color.b * scale, 0.0, 1.0) * 255.0 + 0.5);
 
     Uint32 pixelColor = (255u << 24) | (r << 16) | (g << 8) | b;
 	
 	return pixelColor;
+
+}
+
+void image::ComputeMaxColorValues(){
+
+    maxRed = maxBlue = maxGreen = 0.0;
+
+    for( auto c : m_colorChannel){
+        maxRed      = std::max(maxRed   , c.r);
+        maxBlue     = std::max(maxGreen , c.g);
+        maxGreen    = std::max(maxBlue  , c.b);
+    }
+
+    maxOverall = std::max({maxRed, maxGreen, maxBlue});
 
 }
 
