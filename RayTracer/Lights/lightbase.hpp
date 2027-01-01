@@ -2,10 +2,10 @@
 #define LIGHTBASE_H
 
 #include <memory>
-#include "./qbLinAlg/qbVector.h"
-#include "ray.hpp"
-#include "objectbase.hpp"
-#include "color.hpp"
+#include "../qbLinAlg/qbVector.h"
+#include "../ray.hpp"
+#include "../Primitives/objectbase.hpp"
+#include "../color.hpp"
 
 namespace RT{
     class LightBase{

@@ -2,7 +2,6 @@
 #define OBJECTSPHERE_HPP
 
 #include "objectbase.hpp"
-#include "gtfm.hpp"
 
 namespace RT{
 

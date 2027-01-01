@@ -1,6 +1,6 @@
 #include "camera.hpp"
 #include "ray.hpp"
-#include <math.h>
+#include <cmath>
 
 RT::Camera::Camera(){
     m_cameraPosition = qbVector<double> {std::vector<double>{0.0, -10.0, 0.0}};

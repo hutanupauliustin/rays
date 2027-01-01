@@ -1,10 +1,10 @@
 #ifndef OBJECTBASE_HPP
 #define OBJECTBASE_HPP
 
-#include "./qbLinAlg/qbVector.h"
-#include "ray.hpp"
-#include "gtfm.hpp"
-#include "color.hpp"
+#include "../qbLinAlg/qbVector.h"
+#include "../ray.hpp"
+#include "../gtfm.hpp"
+#include "../color.hpp"
 
 namespace RT{
 

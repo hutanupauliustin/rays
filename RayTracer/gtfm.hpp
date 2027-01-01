@@ -37,7 +37,7 @@ namespace RT{
         qbVector<double> Apply(const qbVector<double> &inputVector, bool dirFlag);
 
         // Overloading operatos
-        friend GTform operator* (const RT::GTform &left, const RT::GTform &right);
+        friend GTform operator*(const RT::GTform &left, const RT::GTform &right);
 
         //GTform operator=(const GTform &right); <-- returns a refference instead 
         

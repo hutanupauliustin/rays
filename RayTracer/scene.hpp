@@ -6,9 +6,9 @@
 #include <memory>
 #include "image.hpp"
 #include "camera.hpp"
-#include "objectsphere.hpp"
-#include "pointlight.hpp"
-#include "objplane.hpp"
+#include "./Primitives/objectsphere.hpp"
+#include "./Lights/pointlight.hpp"
+#include "./Primitives/objplane.hpp"
 #include "color.hpp"
 
 namespace RT{
